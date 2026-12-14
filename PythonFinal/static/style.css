@@ -1,0 +1,22 @@
+body {
+    font-family: helvetica, sans-serif;
+
+    text-align: center;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+h1 {
+    font-size: 45px;
+}
+
+p {
+    margin-top: -20px;
+}
+
+h2 {
+    margin-bottom: -20px;
+}

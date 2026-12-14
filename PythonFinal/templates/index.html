@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Video Scene Finder</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    </head>
+
+    <body>
+        <h1>Video Scene Finder</h1>
+        <p> Type a prompt and find matching scenes within a dataset.</p>
+
+        <form method="POST" action="/">
+          <input type="text" name="search_query" value="{{ search_query }}" placeholder="Ex: a person eating food" required>
+        
+        <button type="submit" formmethod="POST">Submit</button>
+        </form>
+
+        {% if search_query %}
+        <h2>Results</h2>
+
+        {% if results %}
+            {% for video, score in results %}
+                <div>
+                    <h3>{{ video }}</h3>
+                    <p>Match score: {{ "%.2f"|format(score) }}</p>
+                    <video controls width="480" preload="metadata"
+                           src="https://huggingface.co/datasets/ayushsdev/qvhighlights-videos/resolve/main/{{ video }}"></video>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>Your matching scenes will be displayed here.</p>
+        {% endif %}
+    {% endif %}
+    </body>
+</html>

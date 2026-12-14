@@ -1,0 +1,14 @@
+torch>=2.6.0
+transformers>=5.13.0
+huggingface-hub>=0.25.0
+flash-attn>=2.7.0
+scikit-learn>=1.5.0
+numpy>=1.26.0
+safetensors>=0.4.5
+pillow>=10.0.0
+
+[eval]
+pyarrow>=18.0.0
+
+[test]
+pytest
